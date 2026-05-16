@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Recherche — Doucha's Craft</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    .search-results-page .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .search-results-page .product-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,.07);
+      text-decoration: none;
+      color: inherit;
+      transition: transform .2s, box-shadow .2s;
+      display: block;
+    }
+    .search-results-page .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(107,63,160,.13);
+    }
+    .search-results-page .product-image-wrap {
+      width: 100%;
+      aspect-ratio: 1/1;
+      overflow: hidden;
+      background: #f5f0fa;
+    }
+    .search-results-page .product-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s;
+    }
+    .search-results-page .product-card:hover img {
+      transform: scale(1.05);
+    }
+    .search-results-page .product-info {
+      padding: 1rem 1.1rem 1.2rem;
+    }
+    .search-results-page .product-category {
+      font-size: .72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--primary, #c49a6c);
+      display: block;
+      margin-bottom: .35rem;
+    }
+    .search-results-page .product-name {
+      font-size: .95rem;
+      font-weight: 700;
+      color: #2d1b4e;
+      margin: 0 0 .5rem;
+      line-height: 1.35;
+    }
+    .search-results-page .product-name mark {
+      background: #f3e8ff;
+      color: #6b3fa0;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+    .search-results-page .product-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #6b3fa0;
+    }
+    .search-query-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #2d1b4e;
+      margin-bottom: 1.5rem;
+    }
+    .search-query-title em {
+      color: #6b3fa0;
+      font-style: normal;
+    }
+    .search-empty {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #888;
+    }
+    .search-empty .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .search-loading {
+      text-align: center;
+      padding: 3rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="logo">Doucha's Craft</div>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="produits.html">Produits</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a href="panier.html">Panier</a>
+        <a href="mon-compte.html" class="nav-compte">Mon Compte</a>
+        <a href="admin/login.php" class="btn-admin-link">Admin ⚙</a>
+      </nav>
+    </div>
+  </header>
+ 
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="page-header-content">
+      <h1>Recherche</h1>
+      <p>Trouvez la création qui vous correspond</p>
+    </div>
+  </section>
+ 
+  <!-- RÉSULTATS -->
+  <section class="search-results-page" style="max-width:1400px;margin:3rem auto;padding:0 2rem;">
+    <div class="search-loading">Chargement...</div>
+  </section>
+ 
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-about">
+        <h3>Doucha's Craft</h3>
+        <p>Créations artisanales en crochet, faites avec passion et amour.</p>
+        <p>Chaque pièce raconte une histoire unique.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="produits.html">Produits</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Informations</h4>
+        <ul>
+          <li><a href="#">Livraison</a></li>
+          <li><a href="#">Retours</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Suivez-nous</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/share/1AZ6SzJTKp/">Facebook</a></li>
+          <li><a href="https://www.instagram.com/douchascraft">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+        <p style="margin:0">© 2025 Doucha's Craft. Tous droits réservés.</p>
+        <a href="admin/login.php" style="display:inline-flex;align-items:center;gap:0.4rem;background:rgba(255,255,255,0.12);color:white;padding:0.4rem 1rem;border-radius:20px;text-decoration:none;font-size:0.8rem;border:1px solid rgba(255,255,255,0.2);transition:background 0.2s" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.12)'">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Espace Admin
+        </a>
+      </div>
+    </div>
+  </footer>
+ 
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+ 
+  <!-- ✅ SCRIPT RÉSULTATS DE RECHERCHE -->
+  <script>
+  (async function () {
+    var params = new URLSearchParams(window.location.search);
+    var q = params.get('q') || '';
+    var section = document.querySelector('.search-results-page');
+ 
+    if (!q.trim()) {
+      section.innerHTML = '<div class="search-empty"><div class="empty-icon">🔍</div><p>Entrez un mot-clé pour rechercher des produits.</p></div>';
+      return;
+    }
+ 
+    section.innerHTML = '<div class="search-loading">Recherche en cours...</div>';
+ 
+    try {
+      var res = await fetch('php/search.php?q=' + encodeURIComponent(q) + '&limit=20');
+      var data = await res.json();
+ 
+      if (!data.results || data.results.length === 0) {
+        section.innerHTML =
+          '<div class="search-empty">' +
+            '<div class="empty-icon">😔</div>' +
+            '<p>Aucun résultat pour "<strong>' + escapeHtml(q) + '</strong>".</p>' +
+            '<p style="margin-top:.5rem;font-size:.9rem">Essayez un autre mot-clé.</p>' +
+          '</div>';
+        return;
+      }
+ 
+      var html = '<p class="search-query-title">' + data.total + ' résultat(s) pour "<em>' + escapeHtml(q) + '</em>"</p>';
+      html += '<div class="products-grid">';
+ 
+      data.results.forEach(function (p) {
+        var imgSrc = p.image ? p.image : '';
+        html +=
+          '<a href="produit.html" class="product-card">' +
+            '<div class="product-image-wrap">' +
+              '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.src=\'\';this.style.display=\'none\'">' +
+            '</div>' +
+            '<div class="product-info">' +
+              '<span class="product-category">' + escapeHtml(p.category || '') + '</span>' +
+              '<h3 class="product-name">' + (p.name_hl || escapeHtml(p.name)) + '</h3>' +
+              '<div class="product-price">' + escapeHtml(p.price_fmt) + '</div>' +
+            '</div>' +
+          '</a>';
+      });
+ 
+      html += '</div>';
+      section.innerHTML = html;
+ 
+    } catch (e) {
+      section.innerHTML = '<div class="search-empty"><div class="empty-icon">⚠️</div><p>Une erreur est survenue. Veuillez réessayer.</p></div>';
+    }
+ 
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+  })();
+  </script>
+ 
+</body>
+</html>

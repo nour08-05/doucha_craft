@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Finaliser la Commande — Doucha's Craft</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">Doucha's Craft</div>
+            <nav>
+        <a href="index.html">Accueil</a>
+        <a href="produits.html">Produits</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a href="panier.html">Panier</a>
+        <a href="mon-compte.html" class="nav-compte">Mon Compte</a>
+        <a href="admin/login.php" class="btn-admin-link">Admin ⚙</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="page-header-content">
+      <h1>Finaliser votre Commande</h1>
+      <p>Plus qu'une étape avant de recevoir vos créations !</p>
+    </div>
+  </section>
+
+  <!-- ═══ CONFIRMATION (cachée au départ) ═══ -->
+  <div id="success-box" style="display:none;max-width:560px;margin:5rem auto;padding:0 2rem;text-align:center">
+    <div style="background:white;border-radius:20px;padding:3rem 2.5rem;box-shadow:0 10px 40px rgba(0,0,0,.1)">
+      <div style="font-size:4rem;margin-bottom:1rem">✅</div>
+      <h2 style="color:var(--secondary);margin-bottom:.6rem">Commande confirmée !</h2>
+      <p id="success-num" style="font-weight:700;color:var(--primary);font-size:1.1rem;margin:.5rem 0 1rem"></p>
+      <p style="color:var(--text-muted);line-height:1.7;margin-bottom:2rem">
+        Un email de confirmation vous a été envoyé.<br>
+        Nous vous contacterons sous 24h pour organiser la livraison.
+      </p>
+      <a href="produits.html" class="btn btn-primary">Continuer mes achats</a>
+    </div>
+  </div>
+
+  <!-- ═══ CONTENU PRINCIPAL ═══ -->
+  <div id="checkout-wrap" style="max-width:1200px;margin:3rem auto;padding:0 2rem;display:grid;grid-template-columns:1.5fr 1fr;gap:2.5rem;align-items:start">
+
+    <!-- ─── FORMULAIRE ─── -->
+    <div class="contact-form">
+      <form id="order-form" novalidate>
+
+        <h3 style="color:var(--secondary);margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:2px solid var(--border)">1. Vos coordonnées</h3>
+
+        <div class="form-group">
+          <label>Nom complet *</label>
+          <input type="text" name="Nom" placeholder="Prénom et nom" required>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" name="Email" placeholder="votre@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Téléphone *</label>
+            <input type="tel" name="Telephone" placeholder="+216 XX XXX XXX" required>
+          </div>
+        </div>
+
+        <h3 style="color:var(--secondary);margin:1.5rem 0 1.2rem;padding-bottom:.6rem;border-bottom:2px solid var(--border)">2. Adresse de livraison</h3>
+
+        <div class="form-group">
+          <label>Adresse complète *</label>
+          <input type="text" name="Adresse" placeholder="Rue, numéro, bâtiment..." required>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="form-group">
+            <label>Ville *</label>
+            <input type="text" name="Ville" placeholder="Ex: Tunis" required>
+          </div>
+          <div class="form-group">
+            <label>Code Postal</label>
+            <input type="text" name="CodePostal" placeholder="Ex: 1000">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Gouvernorat *</label>
+          <select name="Gouvernorat" required>
+            <option value="">— Sélectionner votre gouvernorat —</option>
+            <option>Tunis</option><option>Ariana</option><option>Ben Arous</option>
+            <option>Manouba</option><option>Nabeul</option><option>Zaghouan</option>
+            <option>Bizerte</option><option>Béja</option><option>Jendouba</option>
+            <option>Kef</option><option>Siliana</option><option>Sousse</option>
+            <option>Monastir</option><option>Mahdia</option><option>Sfax</option>
+            <option>Kairouan</option><option>Kasserine</option><option>Sidi Bouzid</option>
+            <option>Gabès</option><option>Medenine</option><option>Tataouine</option>
+            <option>Gafsa</option><option>Tozeur</option><option>Kébili</option>
+          </select>
+        </div>
+
+        <h3 style="color:var(--secondary);margin:1.5rem 0 1.2rem;padding-bottom:.6rem;border-bottom:2px solid var(--border)">3. Mode de paiement</h3>
+
+        <div style="display:flex;flex-direction:column;gap:.8rem">
+          <label style="display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--bg);border:2px solid var(--border);border-radius:12px;cursor:pointer">
+            <input type="radio" name="paiement" value="cash" checked style="accent-color:var(--primary);width:18px;height:18px;flex-shrink:0">
+            <div>
+              <strong style="display:block;color:var(--secondary)">💵 Paiement à la livraison</strong>
+              <span style="color:var(--text-muted);font-size:.85rem">Payez en espèces à la réception de votre commande</span>
+            </div>
+          </label>
+          <label style="display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--bg);border:2px solid var(--border);border-radius:12px;cursor:pointer">
+            <input type="radio" name="paiement" value="virement" style="accent-color:var(--primary);width:18px;height:18px;flex-shrink:0">
+            <div>
+              <strong style="display:block;color:var(--secondary)">🏦 Virement bancaire</strong>
+              <span style="color:var(--text-muted);font-size:.85rem">Coordonnées bancaires envoyées après confirmation</span>
+            </div>
+          </label>
+          <label style="display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--bg);border:2px solid var(--border);border-radius:12px;cursor:pointer">
+            <input type="radio" name="paiement" value="d17" style="accent-color:var(--primary);width:18px;height:18px;flex-shrink:0">
+            <div>
+              <strong style="display:block;color:var(--secondary)">📱 D17</strong>
+              <span style="color:var(--text-muted);font-size:.85rem">Paiement mobile rapide et sécurisé</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="form-group" style="margin-top:1.3rem">
+          <label>Remarques ou demandes spéciales</label>
+          <textarea name="Remarques" rows="3" placeholder="Couleurs préférées, message cadeau, personnalisation..."></textarea>
+        </div>
+
+        <!-- Message d'erreur -->
+        <div id="order-error" style="display:none;padding:1rem;background:#ffebee;border-left:4px solid #e74c3c;border-radius:8px;color:#c62828;font-size:.9rem;margin-bottom:1rem"></div>
+
+        <div style="display:flex;gap:1rem;margin-top:1.5rem">
+          <button type="submit" id="order-submit" class="btn btn-primary" style="flex:1;justify-content:center;font-size:1rem">
+            ✅ Confirmer la commande
+          </button>
+          <a href="panier.html" class="btn btn-secondary">← Retour</a>
+        </div>
+
+        <p style="margin-top:.8rem;font-size:.78rem;color:var(--text-muted);text-align:center">
+          En confirmant, vous acceptez nos conditions générales de vente.
+        </p>
+
+      </form>
+    </div>
+
+    <!-- ─── RÉCAPITULATIF ─── -->
+    <div style="position:sticky;top:110px">
+      <div class="cart-summary">
+        <h3 style="color:var(--secondary);margin-bottom:1.2rem;font-size:1.2rem">Récapitulatif</h3>
+
+        <!-- Articles du panier -->
+        <div id="recap-items" style="margin-bottom:1.2rem;padding-bottom:1.2rem;border-bottom:2px solid var(--border)">
+          <p style="color:var(--text-muted);font-size:.85rem">Chargement...</p>
+        </div>
+
+        <!-- Totaux -->
+        <div style="display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.2rem;padding-bottom:1.2rem;border-bottom:2px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;font-size:.9rem">
+            <span style="color:var(--text-muted)">Sous-total</span>
+            <span id="r-subtotal" style="font-weight:600">—</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:.9rem">
+            <span style="color:var(--text-muted)">Livraison</span>
+            <span id="r-delivery" style="font-weight:600">7 DT</span>
+          </div>
+          <div id="r-promo-row" style="display:none;justify-content:space-between;font-size:.9rem;padding:.5rem .7rem;background:var(--primary-light);border-radius:6px">
+            <span style="color:var(--primary-dark);font-weight:500">Code promo</span>
+            <span id="r-discount" style="color:var(--primary);font-weight:700"></span>
+          </div>
+        </div>
+
+        <div class="cart-total">
+          <span>Total à payer</span>
+          <span id="r-total">—</span>
+        </div>
+
+        <!-- Garanties -->
+        <div style="margin-top:1.2rem;padding:1rem;background:var(--bg);border-radius:10px">
+          <ul style="list-style:none;padding:0;margin:0;color:var(--text-muted);font-size:.82rem;line-height:2">
+            <li>✓ Paiement 100% sécurisé</li>
+            <li>✓ Livraison rapide & soignée</li>
+            <li>✓ Retour gratuit 14 jours</li>
+            <li>✓ Emballage cadeau offert</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-about">
+        <h3>Doucha's Craft</h3>
+        <p>Créations artisanales en crochet, faites avec passion et amour.</p>
+        <p>Chaque pièce raconte une histoire unique.</p>
+      </div>
+      <div class="footer-links"><h4>Navigation</h4><ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="produits.html">Produits</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+        <p style="margin:0">© 2025 Doucha's Craft. Tous droits réservés.</p>
+        <a href="admin/login.php" style="display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.15);color:white;padding:.4rem 1rem;border-radius:20px;text-decoration:none;font-size:.8rem;border:1px solid rgba(255,255,255,.25)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Espace Admin
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+
+    /* ── Récupérer le panier ── */
+    var cart    = getCart();
+    var promo   = null;
+    try { promo = JSON.parse(sessionStorage.getItem('promo_applied') || 'null'); } catch(e) {}
+
+    /* ── Panier vide → message ── */
+    if (!cart.length) {
+      document.getElementById('checkout-wrap').innerHTML =
+        '<div style="grid-column:1/-1;text-align:center;padding:4rem 2rem">' +
+        '<div style="font-size:3.5rem;margin-bottom:1rem">🛒</div>' +
+        '<h2 style="color:var(--secondary);margin-bottom:1rem">Votre panier est vide</h2>' +
+        '<p style="color:var(--text-muted);margin-bottom:1.5rem">Ajoutez des produits avant de passer commande.</p>' +
+        '<a href="produits.html" class="btn btn-primary">Voir les produits</a>' +
+        '</div>';
+      return;
+    }
+
+    /* ── Remplir le récapitulatif ── */
+    var subtotal = cartTotal();
+    var delivery = 7;
+    var discount = (promo && promo.discount) ? parseFloat(promo.discount) : 0;
+    var total    = subtotal + delivery - discount;
+    if (total < 0) total = 0;
+
+    var itemsHtml = '';
+    for (var i = 0; i < cart.length; i++) {
+      var it = cart[i];
+      itemsHtml +=
+        '<div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem">' +
+        '<div style="width:46px;height:46px;border-radius:8px;overflow:hidden;background:var(--bg);flex-shrink:0">' +
+        '<img src="' + (it.image||'') + '" style="width:100%;height:100%;object-fit:cover"' +
+        ' onerror="this.parentElement.innerHTML=\'🧶\'">' +
+        '</div>' +
+        '<div style="flex:1;min-width:0">' +
+        '<div style="font-size:.85rem;font-weight:600;color:var(--secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (it.name||'') + '</div>' +
+        '<div style="font-size:.75rem;color:var(--text-muted)">Qté : ' + it.qty + '</div>' +
+        '</div>' +
+        '<span style="font-weight:700;color:var(--primary);font-size:.9rem;white-space:nowrap">' + (it.price*it.qty).toFixed(2) + ' DT</span>' +
+        '</div>';
+    }
+    document.getElementById('recap-items').innerHTML = itemsHtml;
+
+    function setEl(id, val) { var el = document.getElementById(id); if(el) el.textContent = val; }
+    setEl('r-subtotal', subtotal.toFixed(2) + ' DT');
+    setEl('r-delivery', delivery + ' DT');
+    setEl('r-total',    total.toFixed(2) + ' DT');
+
+    if (promo && discount > 0) {
+      var row = document.getElementById('r-promo-row');
+      if (row) row.style.display = 'flex';
+      setEl('r-discount', '-' + discount.toFixed(2) + ' DT');
+    }
+
+    /* ── Soumission formulaire ── */
+    document.getElementById('order-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      var form   = e.target;
+      var submit = document.getElementById('order-submit');
+      var errBox = document.getElementById('order-error');
+
+      /* Validation */
+      var fields = [
+        { name: 'Nom',         label: 'Nom complet' },
+        { name: 'Email',       label: 'Email' },
+        { name: 'Telephone',   label: 'Téléphone' },
+        { name: 'Adresse',     label: 'Adresse' },
+        { name: 'Ville',       label: 'Ville' },
+        { name: 'Gouvernorat', label: 'Gouvernorat' }
+      ];
+      for (var f = 0; f < fields.length; f++) {
+        var el = form.querySelector('[name="' + fields[f].name + '"]');
+        if (!el || !el.value.trim()) {
+          errBox.textContent = '⚠ Le champ "' + fields[f].label + '" est obligatoire.';
+          errBox.style.display = 'block';
+          if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus(); }
+          return;
+        }
+      }
+      errBox.style.display = 'none';
+
+      submit.disabled  = true;
+      submit.innerHTML = '⏳ Traitement en cours...';
+
+      /* Construire FormData */
+      var fd = new FormData(form);
+      fd.append('cart', JSON.stringify(getCart()));
+      if (promo && promo.code) fd.append('promo_code', promo.code);
+
+      try {
+        var resp = await fetch('php/order.php', { method: 'POST', body: fd });
+        var text = await resp.text();
+
+        var data;
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          console.error('Réponse PHP:', text);
+          errBox.innerHTML = '⚠ Erreur serveur PHP.<br><small style="color:#999">Vérifiez que la base de données est configurée (voir README).</small>';
+          errBox.style.display = 'block';
+          submit.disabled = false;
+          submit.innerHTML = '✅ Confirmer la commande';
+          return;
+        }
+
+        if (data.success) {
+          /* Vider panier + promo */
+          clearCart();
+          sessionStorage.removeItem('promo_applied');
+
+          /* Afficher confirmation */
+          document.getElementById('checkout-wrap').style.display = 'none';
+          var box = document.getElementById('success-box');
+          box.style.display = 'block';
+          document.getElementById('success-num').textContent = 'N° de commande : ' + data.order_number;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+
+          if (window.showToast) showToast('Commande ' + data.order_number + ' confirmée ! 🎉', 'success', 7000);
+
+        } else {
+          errBox.textContent   = '⚠ ' + (data.message || 'Une erreur est survenue.');
+          errBox.style.display = 'block';
+          errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+      } catch (fetchErr) {
+        errBox.textContent   = '⚠ Erreur réseau. Vérifiez votre connexion et réessayez.';
+        errBox.style.display = 'block';
+      } finally {
+        submit.disabled  = false;
+        submit.innerHTML = '✅ Confirmer la commande';
+      }
+    });
+
+  });
+  </script>
+
+</body>
+</html>

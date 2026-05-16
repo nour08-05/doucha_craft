@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Panier — Doucha's Craft</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">Doucha's Craft</div>
+            <nav>
+        <a href="index.html">Accueil</a>
+        <a href="produits.html">Produits</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a href="panier.html" class="active">Panier</a>
+        <a href="mon-compte.html" class="nav-compte">Mon Compte</a>
+        <a href="admin/login.php" class="btn-admin-link">Admin ⚙</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="page-header-content">
+      <h1>Votre Panier</h1>
+      <p>Vérifiez vos articles avant de finaliser votre commande</p>
+    </div>
+  </section>
+
+  <section class="cart-section">
+
+    <!-- ═══ ARTICLES (100% dynamique, PAS d'articles statiques) ═══ -->
+    <div class="cart-items">
+      <h2 style="margin-bottom:1.8rem;color:var(--secondary)">Vos Articles</h2>
+      <div id="cart-items-dynamic">
+        <!-- Rempli automatiquement par cart.js selon le localStorage -->
+      </div>
+    </div>
+
+    <!-- ═══ RÉSUMÉ ═══ -->
+    <div class="cart-summary">
+      <h3 style="color:var(--secondary);margin-bottom:1.5rem;font-size:1.4rem">Résumé de la Commande</h3>
+
+      <div style="display:flex;flex-direction:column;gap:.9rem;margin-bottom:1.4rem;padding-bottom:1.4rem;border-bottom:2px solid var(--border)">
+
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="color:var(--text-muted)">Sous-total</span>
+          <span id="sum-subtotal" style="font-weight:700;color:var(--text)">0.00 DT</span>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="color:var(--text-muted)">Livraison</span>
+          <span id="sum-delivery" style="font-weight:700;color:var(--text)">7 DT</span>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;background:var(--primary-light);border-radius:10px">
+          <span style="color:var(--primary-dark);font-weight:600">Code Promo</span>
+          <span id="sum-discount" style="color:var(--primary);font-weight:700">—</span>
+        </div>
+
+      </div>
+
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="sum-total">0.00 DT</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:.8rem;margin-top:1.6rem">
+        <a href="commande.html" id="btn-to-checkout"
+           class="btn btn-primary"
+           style="width:100%;justify-content:center;text-align:center;opacity:.5;pointer-events:none">
+          Passer la commande →
+        </a>
+        <a href="produits.html"
+           class="btn btn-secondary"
+           style="width:100%;justify-content:center;text-align:center">
+          ← Continuer mes achats
+        </a>
+      </div>
+
+      <!-- Code promo -->
+      <div style="margin-top:1.5rem;padding:1.3rem;background:var(--bg);border-radius:12px">
+        <label style="display:block;margin-bottom:.5rem;font-weight:600;color:var(--secondary);font-size:.9rem">Code Promo</label>
+        <div style="display:flex;gap:.5rem">
+          <input id="promo-input" type="text" placeholder="Ex: BIENVENUE10"
+                 style="flex:1;padding:.7rem 1rem;border:2px solid var(--border);border-radius:8px;text-transform:uppercase;font-family:monospace;font-weight:600;letter-spacing:1px;font-size:.9rem;outline:none">
+          <button id="promo-btn" class="btn btn-secondary" style="padding:.7rem 1rem;white-space:nowrap">
+            Appliquer
+          </button>
+        </div>
+        <div id="promo-msg" style="margin-top:.5rem;font-size:.84rem;min-height:1.2em"></div>
+      </div>
+
+      <!-- Avantages -->
+      <div style="margin-top:1.3rem;padding:1.1rem;background:var(--primary-light);border-radius:12px;border-left:4px solid var(--primary)">
+        <h4 style="color:var(--secondary);margin-bottom:.5rem;font-size:.9rem">Vos avantages</h4>
+        <ul style="margin:0;padding-left:1.1rem;color:var(--text-muted);font-size:.82rem;line-height:1.9">
+          <li>Livraison gratuite dès 150 DT d'achat</li>
+          <li>Emballage cadeau offert</li>
+          <li>Retour gratuit sous 14 jours</li>
+          <li>Satisfaction garantie 100%</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Suggestions -->
+  <section class="products-section" style="margin-top:3rem">
+    <div class="section-header">
+      <h2>Vous pourriez aussi aimer</h2>
+      <p>Complétez votre commande avec ces créations</p>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card"
+           data-product-id="baby-bear-set"
+           data-name="Baby BEAR Set"
+           data-price="30"
+           data-image="images/image3.jpeg">
+        <div class="product-image"><img src="images/image3.jpeg" alt="Baby BEAR Set"></div>
+        <div class="product-info">
+          <h3>Baby BEAR Set</h3>
+          <div class="product-price">30 DT</div>
+          <p class="product-description">Doudou tout doux, idéal pour les bébés.</p>
+          <button class="btn btn-primary" data-add-cart>+ Panier</button>
+        </div>
+      </div>
+
+      <div class="product-card"
+           data-product-id="trousse"
+           data-name="Trousse"
+           data-price="20"
+           data-image="images/trouse.PNG">
+        <div class="product-image"><img src="images/trouse.PNG" alt="Trousse"></div>
+        <div class="product-info">
+          <h3>Trousse</h3>
+          <div class="product-price">20 DT</div>
+          <p class="product-description">Trousse crochetée teinte saumon.</p>
+          <button class="btn btn-primary" data-add-cart>+ Panier</button>
+        </div>
+      </div>
+
+      <div class="product-card"
+           data-product-id="bandeau-mitaines"
+           data-name="Bandeau & Mitaines"
+           data-price="15"
+           data-image="images/gans.PNG">
+        <div class="product-image"><img src="images/gans.PNG" alt="Bandeau & Mitaines"></div>
+        <div class="product-info">
+          <h3>Bandeau & Mitaines</h3>
+          <div class="product-price">15 DT</div>
+          <p class="product-description">Set bandeau et mitaines stylé.</p>
+          <button class="btn btn-primary" data-add-cart>+ Panier</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-about">
+        <h3>Doucha's Craft</h3>
+        <p>Créations artisanales en crochet, faites avec passion et amour.</p>
+        <p>Chaque pièce raconte une histoire unique.</p>
+      </div>
+      <div class="footer-links"><h4>Navigation</h4><ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="produits.html">Produits</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="footer-links"><h4>Informations</h4><ul>
+        <li><a href="#">Livraison</a></li>
+        <li><a href="#">Retours</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul></div>
+      <div class="footer-links"><h4>Suivez-nous</h4><ul>
+        <li><a href="https://www.facebook.com/share/1AZ6SzJTKp/">Facebook</a></li>
+        <li><a href="https://www.instagram.com/douchascraft">Instagram</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+        <p style="margin:0">© 2025 Doucha's Craft. Tous droits réservés.</p>
+        <a href="admin/login.php" style="display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.15);color:white;padding:.4rem 1rem;border-radius:20px;text-decoration:none;font-size:.8rem;border:1px solid rgba(255,255,255,.25)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Espace Admin
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+  /* Code promo */
+  document.addEventListener('DOMContentLoaded', function() {
+    var btn   = document.getElementById('promo-btn');
+    var input = document.getElementById('promo-input');
+    var msg   = document.getElementById('promo-msg');
+
+    btn.addEventListener('click', async function() {
+      var code     = input.value.trim().toUpperCase();
+      var subtotal = cartTotal();
+
+      if (!code) {
+        msg.textContent = 'Veuillez entrer un code promo.';
+        msg.style.color = '#e74c3c';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '...';
+
+      try {
+        var fd = new FormData();
+        fd.append('code', code);
+        fd.append('subtotal', subtotal);
+        var resp = await fetch('php/apply_promo.php', { method: 'POST', body: fd });
+        var data = await resp.json();
+
+        if (data.success) {
+          msg.innerHTML  = '✓ <strong>' + data.label + '</strong>';
+          msg.style.color = '#27ae60';
+          sessionStorage.setItem('promo_applied', JSON.stringify({ code: data.code, discount: data.discount }));
+          renderCart();
+          if (window.showToast) showToast('Code "' + data.code + '" appliqué !', 'success');
+        } else {
+          msg.textContent = data.message;
+          msg.style.color = '#e74c3c';
+        }
+      } catch(e) {
+        msg.textContent = 'Erreur réseau. Réessayez.';
+        msg.style.color = '#e74c3c';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Appliquer';
+      }
+    });
+
+    input.addEventListener('keydown', function(e) { if (e.key === 'Enter') btn.click(); });
+    input.addEventListener('input',   function(e) { e.target.value = e.target.value.toUpperCase(); });
+  });
+  </script>
+
+</body>
+</html>

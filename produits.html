@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Nos Produits — Doucha's Craft</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    .sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2rem}
+    .sk-card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+    .sk-img{height:240px;background:linear-gradient(90deg,#f0ebe3 25%,#e8e0d5 50%,#f0ebe3 75%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+    .sk-body{padding:1.5rem}
+    .sk-line{height:13px;background:linear-gradient(90deg,#f0ebe3 25%,#e8e0d5 50%,#f0ebe3 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:6px;margin-bottom:.8rem}
+    .sk-short{width:45%}
+    @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+    .prod-img-wrap{position:relative;height:240px;overflow:hidden;background:#f8f3ee}
+    .prod-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+    .product-card:hover .prod-img-wrap img{transform:scale(1.05)}
+    .badge-rupture{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);color:white;font-size:.72rem;padding:.25rem .65rem;border-radius:6px}
+    .badge-perso{position:absolute;top:10px;right:10px;background:var(--primary);color:white;font-size:.68rem;padding:.22rem .55rem;border-radius:6px}
+    .no-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;color:rgba(107,63,160,.25)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">Doucha's Craft</div>
+            <nav>
+        <a href="index.html">Accueil</a>
+        <a href="produits.html" class="active">Produits</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a href="panier.html">Panier</a>
+        <a href="mon-compte.html" class="nav-compte">Mon Compte</a>
+        <a href="admin/login.php" class="btn-admin-link">Admin ⚙</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="page-header-content">
+      <h1>Nos Créations</h1>
+      <p>Découvrez toutes nos pièces uniques faites main avec passion</p>
+    </div>
+  </section>
+
+  <!-- Filtres -->
+  <div style="max-width:1400px;margin:2rem auto 0;padding:0 2rem;display:flex;flex-wrap:wrap;gap:.7rem;align-items:center">
+    <button class="filter-btn active" onclick="doFilter(this,'')">Toutes</button>
+    <button class="filter-btn" onclick="doFilter(this,'accessoires')">Accessoires</button>
+    <button class="filter-btn" onclick="doFilter(this,'vetements')">Vêtements</button>
+    <button class="filter-btn" onclick="doFilter(this,'jouets')">Jouets & Bébé</button>
+    <button class="filter-btn" onclick="doFilter(this,'maison')">Maison</button>
+    <span id="prod-count" style="margin-left:auto;color:var(--text-muted);font-size:.85rem"></span>
+  </div>
+
+  <section style="max-width:1400px;margin:1.5rem auto 4rem;padding:0 2rem">
+    <div id="products-grid" class="sk-grid">
+      <!-- Skeletons -->
+      <div class="sk-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line sk-short"></div></div></div>
+      <div class="sk-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line sk-short"></div></div></div>
+      <div class="sk-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line sk-short"></div></div></div>
+      <div class="sk-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line sk-short"></div></div></div>
+      <div class="sk-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line sk-short"></div></div></div>
+      <div class="sk-card"><div class="sk-img"></div><div class="sk-body"><div class="sk-line"></div><div class="sk-line sk-short"></div></div></div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Vous ne trouvez pas ce que vous cherchez ?</h2>
+      <p>Nous réalisons également des créations sur mesure.</p>
+      <a href="contact.html" class="btn btn-primary">Demander une création personnalisée</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-about"><h3>Doucha's Craft</h3><p>Créations artisanales en crochet, faites avec passion et amour.</p><p>Chaque pièce raconte une histoire unique.</p></div>
+      <div class="footer-links"><h4>Navigation</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="produits.html">Produits</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-links"><h4>Informations</h4><ul><li><a href="#">Livraison</a></li><li><a href="#">Retours</a></li><li><a href="#">FAQ</a></li></ul></div>
+      <div class="footer-links"><h4>Suivez-nous</h4><ul><li><a href="https://www.facebook.com/share/1AZ6SzJTKp/">Facebook</a></li><li><a href="https://www.instagram.com/douchascraft">Instagram</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+        <p style="margin:0">© 2025 Doucha's Craft. Tous droits réservés.</p>
+        <a href="admin/login.php" style="display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.15);color:white;padding:.38rem .9rem;border-radius:20px;text-decoration:none;font-size:.78rem;border:1px solid rgba(255,255,255,.25)">Espace Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+  /* Produits statiques (fallback si DB inaccessible) */
+  var STATIC = [
+    {id:'1',name:'Tote Bag en Crochet',   price:65,price_fmt:'65 DT',stock:5, image:'images/tote.PNG',          customizable:true, cat_slug:'accessoires',description:'Tote bag fait main, pratique et stylé.'},
+    {id:'2',name:'Porte-monnaie',          price:55,price_fmt:'55 DT',stock:8, image:'images/porte_monnaie.PNG', customizable:true, cat_slug:'accessoires',description:'Petit porte-monnaie fait main.'},
+    {id:'3',name:'Gilet en Crochet',       price:85,price_fmt:'85 DT',stock:3, image:'images/jillet.PNG',        customizable:true, cat_slug:'vetements',  description:'Gilet fait main, look bohème.'},
+    {id:'4',name:'Baby BEAR Set',          price:30,price_fmt:'30 DT',stock:10,image:'images/image3.jpeg',       customizable:true, cat_slug:'jouets',     description:'Doudou tout doux pour bébés.'},
+    {id:'5',name:'Étui à lunettes Panda',  price:25,price_fmt:'25 DT',stock:6, image:'images/image14.jpeg',      customizable:false,cat_slug:'accessoires',description:'Étui panda en crochet.'},
+    {id:'6',name:'Bonnet & Écharpe',       price:45,price_fmt:'45 DT',stock:4, image:'images/cachcole.PNG',      customizable:true, cat_slug:'vetements',  description:'Ensemble bonnet et écharpe.'},
+    {id:'7',name:'Trousse',                price:20,price_fmt:'20 DT',stock:12,image:'images/trouse.PNG',        customizable:true, cat_slug:'accessoires',description:'Trousse crochetée saumon.'},
+    {id:'8',name:'Cardigan bébé',          price:50,price_fmt:'50 DT',stock:5, image:'images/violet.PNG',        customizable:true, cat_slug:'jouets',     description:'Cardigan lavande, col contrasté.'},
+    {id:'9',name:'Bandeau & Mitaines',     price:15,price_fmt:'15 DT',stock:7, image:'images/gans.PNG',          customizable:true, cat_slug:'vetements',  description:'Set bandeau et mitaines stylé.'}
+  ];
+
+  var allProducts = [];
+  var currentCat  = '';
+
+  async function loadProducts() {
+    try {
+      var r = await fetch('php/products.php');
+      var d = await r.json();
+      allProducts = (d.products && d.products.length) ? d.products : STATIC;
+    } catch(e) {
+      allProducts = STATIC;
+    }
+    render(allProducts);
+  }
+
+  function doFilter(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    currentCat = cat;
+    var list = cat ? allProducts.filter(function(p){return p.cat_slug===cat;}) : allProducts;
+    render(list);
+  }
+
+  function render(list) {
+    var grid = document.getElementById('products-grid');
+    document.getElementById('prod-count').textContent = list.length + ' produit' + (list.length>1?'s':'');
+
+    if (!list.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:4rem 2rem;color:var(--text-muted)"><div style="font-size:3rem;margin-bottom:1rem">🧶</div><p>Aucun produit dans cette catégorie.</p></div>';
+      return;
+    }
+
+    grid.className = 'products-grid';
+    grid.innerHTML = list.map(function(p) {
+      /* Image : utiliser le chemin tel quel depuis la DB */
+      var imgBlock;
+      if (p.image) {
+        imgBlock = '<div class="prod-img-wrap">'
+          + '<img src="' + eh(p.image) + '" alt="' + eh(p.name) + '"'
+          + ' onerror="this.parentElement.innerHTML=\'<div class=no-img-placeholder>🧶</div>\'">'
+          + (p.stock===0 ? '<div class="badge-rupture">Rupture</div>' : '')
+          + (p.customizable ? '<div class="badge-perso">Personnalisable</div>' : '')
+          + '</div>';
+      } else {
+        imgBlock = '<div class="prod-img-wrap"><div class="no-img-placeholder">🧶</div>'
+          + (p.stock===0 ? '<div class="badge-rupture">Rupture</div>' : '')
+          + '</div>';
+      }
+
+      var addBtn = p.stock > 0
+        ? '<button class="btn btn-primary" data-add-cart style="flex:1;justify-content:center">+ Panier</button>'
+        : '<button class="btn btn-primary" disabled style="flex:1;justify-content:center;opacity:.5;cursor:not-allowed">Rupture</button>';
+
+      return '<div class="product-card" data-product-id="' + eh(String(p.id)) + '" data-name="' + eh(p.name) + '" data-price="' + p.price + '" data-image="' + eh(p.image||'') + '">'
+        + imgBlock
+        + '<div class="product-info">'
+        + '<h3>' + eh(p.name) + '</h3>'
+        + '<div class="product-price">' + eh(p.price_fmt) + '</div>'
+        + '<p class="product-description">' + eh((p.description||'').substring(0,90)) + '</p>'
+        + '<div style="display:flex;gap:.5rem;flex-wrap:wrap">'
+        + '<a href="produit.html" class="btn btn-secondary" style="flex:1;justify-content:center">Voir détails</a>'
+        + addBtn
+        + '</div></div></div>';
+    }).join('');
+  }
+
+  function eh(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+  document.addEventListener('DOMContentLoaded', loadProducts);
+  </script>
+</body>
+</html>

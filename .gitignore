@@ -1,0 +1,14 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichier de configuration sensible
+db/config.php
+
+# Images uploadées (trop lourdes)
+images/*
+!images/.gitkeep
+
+# Fichier temporaire
+reset_admin.php

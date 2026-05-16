@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Doucha's Craft - Créations Artisanales en Crochet</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+
+      <div class="logo">Doucha's Craft</div>
+
+      <nav>
+        <a href="index.html" class="active">Accueil</a>
+        <a href="produits.html">Produits</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="contact.html">Contact</a>
+        <a href="panier.html">Panier</a>
+        <a href="mon-compte.html" class="nav-compte">Mon Compte</a>
+        <a href="admin/login.php" class="btn-admin-link">Admin ⚙</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Créations Artisanales en Crochet</h1>
+
+      <p>
+        Chaque pièce est unique, faite main avec amour et passion.
+        Découvrez l'art du crochet dans toute sa beauté.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="produits.html" class="btn btn-primary">
+          Découvrir nos créations
+        </a>
+
+        <a href="a-propos.html" class="btn btn-secondary">
+          En savoir plus
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+
+    <div class="feature-card">
+      <div class="feature-icon"></div>
+
+      <h3>Fait Main</h3>
+
+      <p>
+        Chaque création est réalisée entièrement à la main
+        avec une attention particulière aux détails.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon icon-quality"></div>
+
+      <h3>Qualité Premium</h3>
+
+      <p>
+        Nous utilisons uniquement des matériaux de haute qualité
+        pour garantir la durabilité de nos créations.
+      </p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon icon-custom"></div>
+
+      <h3>Personnalisable</h3>
+
+      <p>
+        Possibilité de personnaliser vos créations selon vos envies
+        et vos couleurs préférées.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section">
+
+    <div class="section-header">
+      <h2>Nos Créations</h2>
+      <p>Des pièces uniques, créées avec amour</p>
+    </div>
+
+    <div class="products-grid" id="home-products-grid">
+      <!-- Chargé dynamiquement -->
+    </div>
+
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="produits.html" class="btn btn-secondary">
+        Voir tous les produits
+      </a>
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+
+    <div class="cta-content">
+
+      <h2>Projet Personnalisé ?</h2>
+
+      <p>
+        Vous avez une idée spécifique en tête ?
+        Contactez-nous pour créer ensemble votre pièce unique.
+      </p>
+
+      <a href="contact.html" class="btn btn-primary">
+        Contactez-nous
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div class="footer-content">
+
+      <div class="footer-about">
+        <h3>Doucha's Craft</h3>
+
+        <p>
+          Créations artisanales en crochet,
+          faites avec passion et amour.
+        </p>
+
+        <p>
+          Chaque pièce raconte une histoire unique.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navigation</h4>
+
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="produits.html">Produits</a></li>
+          <li><a href="a-propos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Informations</h4>
+
+        <ul>
+          <li><a href="#">Livraison</a></li>
+          <li><a href="#">Retours</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Suivez-nous</h4>
+
+        <ul>
+          <li>
+            <a href="https://www.facebook.com/share/1AZ6SzJTKp/">
+              Facebook
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.instagram.com/douchascraft">
+              Instagram
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+
+        <p style="margin:0;">
+          © 2025 Doucha's Craft. Tous droits réservés.
+        </p>
+
+        <a
+          href="admin/login.php"
+          style="
+            display:inline-flex;
+            align-items:center;
+            gap:0.4rem;
+            background:rgba(255,255,255,0.12);
+            color:white;
+            padding:0.4rem 1rem;
+            border-radius:20px;
+            text-decoration:none;
+            font-size:0.8rem;
+            border:1px solid rgba(255,255,255,0.2);
+            transition:background 0.2s;
+          "
+          onmouseover="this.style.background='rgba(255,255,255,0.22)'"
+          onmouseout="this.style.background='rgba(255,255,255,0.12)'"
+        >
+
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+          </svg>
+
+          Espace Admin
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- JS -->
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+
+  <!-- LOAD PRODUCTS -->
+  <script>
+
+    (async function () {
+
+      const grid = document.getElementById('home-products-grid');
+
+      if (!grid) return;
+
+      try {
+
+        const response = await fetch('php/products.php?limit=3');
+
+        const data = await response.json();
+
+        const products = data.products && data.products.length
+          ? data.products.slice(0, 3)
+          : [];
+
+        if (!products.length) {
+          throw new Error('Aucun produit');
+        }
+
+        grid.innerHTML = products.map(function (p) {
+
+          const imageHtml = p.image
+            ? `
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                onerror="this.outerHTML='<div style=&quot;height:220px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:rgba(107,63,160,.3)&quot;>🧶</div>'"
+              >
+            `
+            : `
+              <div
+                style="
+                  height:220px;
+                  display:flex;
+                  align-items:center;
+                  justify-content:center;
+                  font-size:2.5rem;
+                "
+              >
+                🧶
+              </div>
+            `;
+
+          return `
+            <div
+              class="product-card"
+              data-product-id="${p.id}"
+              data-name="${p.name}"
+              data-price="${p.price}"
+              data-image="${p.image || ''}"
+            >
+
+              <div class="product-image">
+                ${imageHtml}
+              </div>
+
+              <div class="product-info">
+
+                <h3>${p.name}</h3>
+
+                <div class="product-price">
+                  ${p.price_fmt}
+                </div>
+
+                <p class="product-description">
+                  ${(p.description || '').substring(0, 80)}
+                </p>
+
+                <div style="display:flex;gap:.5rem;">
+
+                  <a
+                    href="produit.html?id=${p.id}"
+                    class="btn btn-secondary"
+                    style="flex:1;justify-content:center;"
+                  >
+                    Voir détails
+                  </a>
+
+                  <button
+                    class="btn btn-primary"
+                    data-add-cart
+                    style="flex:1;justify-content:center;"
+                  >
+                    + Panier
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+          `;
+
+        }).join('');
+
+      } catch (e) {
+
+        console.error('Erreur chargement produits:', e);
+
+        grid.innerHTML = `
+          <p style="text-align:center;width:100%;">
+            Impossible de charger les produits.
+          </p>
+        `;
+
+      }
+
+    })();
+
+  </script>
+
+</body>
+</html>
